@@ -1,0 +1,39 @@
+[package]
+name = "web-server"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "web-server"
+path = "main.rs"
+
+[dependencies]
+axum = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+argon2 = { workspace = true }
+jsonwebtoken = { workspace = true }
+redis = { workspace = true }
+dotenv = { workspace = true }
+utoipa = { workspace = true }
+axum-swagger-ui = { workspace = true }
+validator = { workspace = true }
+lazy_static = { workspace = true }
+once_cell = { workspace = true }
+
+# Internal dependencies
+users-service = { path = "../../services/users" }
+
+[[test]]
+name = "create_db_test"
+path = "tests/create_db_test.rs"

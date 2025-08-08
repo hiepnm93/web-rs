@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: web_rs_postgres
+    environment:
+      POSTGRES_DB: web_rs_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./cmd/web-server/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - web_rs_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d web_rs_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: web_rs_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - web_rs_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web_rs_backend
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/web_rs_db
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+      CORS_ORIGIN: http://localhost:3000
+      HOST: 0.0.0.0
+      PORT: 3000
+      RUST_LOG: info
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - web_rs_network
+
+networks:
+  web_rs_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:

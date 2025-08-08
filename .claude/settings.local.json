@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:kerkour.com)",
+      "Bash(cat:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(true)",
+      "Bash(mv:*)",
+      "Bash(docker-compose build:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker-compose:*)",
+      "Bash(curl:*)",
+      "Bash(rm:*)",
+      "Bash(cargo:*)",
+      "Bash(docker stop:*)",
+      "WebFetch(domain:crates.io)",
+      "Bash(del \"cmd\\web-server\\tests\\integration_tests.rs\")",
+      "Bash(del \"cmd\\web-server\\tests\\database_tests.rs\")",
+      "Bash(./fix_db.bat)"
+    ],
+    "deny": []
+  }
+}
